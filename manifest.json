@@ -1,0 +1,18 @@
+{
+  "name": "أذكار - صدقة جارية على روحي وأبي وأمي",
+  "short_name": "أذكار",
+  "start_url": "/azkar-app/",
+  "scope": "/azkar-app/",
+  "display": "standalone",
+  "background_color": "#2A0A3D",
+  "theme_color": "#2A0A3D",
+  "description": "تطبيق أذكار - صدقة جارية على روحي وأبي وأمي",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
