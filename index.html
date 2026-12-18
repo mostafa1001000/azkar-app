@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أذكار</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2A0A3D">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#2A0A3D;color:white;text-align:center}
+#splash{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#5B1673,#2A0A3D)}
+#splash h1{color:#FFD700;font-size:34px;line-height:1.7;text-shadow:0 0 20px gold}
+#main{display:none;padding:15px;padding-bottom:90px}
+.card{background:#3D1152;border:2px solid #FFD700;border-radius:20px;padding:15px;margin:10px 0}
+.gold{color:#FFD700}.btn{background:linear-gradient(45deg,#FFD700,#FFA500);border:none;padding:12px 25px;border-radius:25px;font-weight:bold;font-size:18px;margin:5px}
+select{padding:10px;border-radius:10px;width:95%}
+.prayer{display:flex;justify-content:space-between;background:#4A1663;padding:12px;border-radius:12px;margin:6px 0;border:1px solid #FFD700}
+.tabs{position:fixed;bottom:0;right:0;left:0;background:#1E0730;display:flex;justify-content:space-around;padding:10px;border-top:2px solid gold}
+.tabs button{background:none;border:none;color:white;font-size:16px}.tabs button.active{color:#FFD700;font-weight:bold}
+.page{display:none}.page.active{display:block}
+.surah{background:#4A1663;padding:12px;margin:5px;border-radius:10px;text-align:right}
+</style>
+</head>
+<body>
+<div id="splash"><div style="font-size:80px">🌙</div><h1>صدقة جارية<br>على روحي وأبي وأمي</h1><p>تطبيق أذكار</p><button class="btn" onclick="enter()">ادخل للتطبيق ✨</button></div>
+<div id="main">
+<div id="p-home" class="page active">
+<h2 class="gold">🕌 مواقيت الصلاة</h2>
+<div class="card"><select id="city" onchange="getTimes()">
+<option value="Cairo,Egypt">مصر - القاهرة</option><option value="Damanhur,Egypt">مصر - دمنهور / إيتاي البارود</option><option value="Alexandria,Egypt">مصر - الإسكندرية</option><option value="Riyadh,Saudi Arabia">السعودية - الرياض</option><option value="Jeddah,Saudi Arabia">السعودية - جدة</option><option value="Makkah,Saudi Arabia">السعودية - مكة</option><option value="Dubai,UAE">الإمارات - دبي</option><option value="Amman,Jordan">الأردن - عمان</option><option value="Algiers,Algeria">الجزائر</option><option value="Tunis,Tunisia">تونس</option><option value="Baghdad,Iraq">العراق - بغداد</option><option value="Casablanca,Morocco">المغرب - الدار البيضاء</option>
+</select><br><button class="btn" onclick="useGPS()">📍 مكاني الحالي</button><button class="btn" onclick="playAdhan()">🔊 اسمع الأذان</button></div>
+<div class="card"><h3 class="gold" id="nextPrayer">جاري التحميل...</h3><audio id="adhanAudio" controls style="width:100%"></audio></div>
+<div class="card" id="times"></div>
+</div>
+<div id="p-azkar" class="page"><h2 class="gold">🌅 الأذكار</h2><div class="card"><h3>أذكار الصباح</h3><p>آية الكرسي - سبحان الله وبحمده 100 مرة - لا إله إلا الله 100 مرة - أستغفر الله 100 مرة</p></div><div class="card"><h3>أذكار المساء</h3><p>أمسينا وأمسى الملك لله - أعوذ بكلمات الله التامات 3 مرات</p></div><div class="card"><h3>أذكار النوم</h3><p>باسمك اللهم أموت وأحيا - الإخلاص والفلق والناس 3 مرات</p></div><div class="card"><h3>بعد الصلاة</h3><p>سبحان الله 33 - الحمد لله 33 - الله أكبر 33</p></div></div>
+<div id="p-sebha" class="page"><h2 class="gold">📿 السبحة</h2><div class="card"><h1 id="count" style="font-size:70px">0</h1><h3 id="zekr">سبحان الله</h3><button class="btn" style="padding:30px 50px;font-size:25px" onclick="tasbeeh()">اضغط للتسبيح ✨</button><br><br><button class="btn" onclick="changeZekr()">غير الذكر</button> <button onclick="resetT()" style="padding:10px;border-radius:10px">تصفير</button></div></div>
+<div id="p-quran" class="page"><h2 class="gold">📖 القرآن الكريم</h2><div class="card"><input id="searchQ" placeholder="ابحث عن سورة..." oninput="filterQ()" style="padding:10px;width:95%;border-radius:10px"><div id="quranList"></div><div id="surahView" style="text-align:right;line-height:2"></div></div></div>
+<div id="p-qibla" class="page"><h2 class="gold">🧭 القبلة</h2><div class="card"><div id="qiblaArrow" style="font-size:100px">⬆️ 🕋</div><button class="btn" onclick="getQibla()">تحديد القبلة من مكاني 📍</button><p id="qiblaInfo"></p></div></div>
+<div class="tabs"><button class="active" onclick="show('p-home',this)">🏠 الرئيسية</button><button onclick="show('p-azkar',this)">🌅 الأذكار</button><button onclick="show('p-sebha',this)">📿 السبحة</button><button onclick="show('p-quran',this)">📖 القرآن</button><button onclick="show('p-qibla',this)">🧭 القبلة</button></div>
+</div>
+<script>
+let c=0,zekrs=['سبحان الله','الحمد لله','الله أكبر','أستغفر الله','لا إله إلا الله'],zi=0;let surahs=[];
+function enter(){document.getElementById('splash').style.display='none';document.getElementById('main').style.display='block';getTimes();loadQuran();}
+function show(id,el){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));el.classList.add('active');}
+function tasbeeh(){c++;document.getElementById('count').innerText=c;}
+function resetT(){c=0;document.getElementById('count').innerText=0;}
+function changeZekr(){zi=(zi+1)%zekrs.length;document.getElementById('zekr').innerText=zekrs[zi];c=0;document.getElementById('count').innerText=0;}
+function playAdhan(){let a=document.getElementById('adhanAudio');a.src='https://server8.mp3quran.net/afs/001.mp3';a.play();}
+async function getTimes(){let city=document.getElementById('city').value;let r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${city.split(',')[0]}&country=${city.split(',')[1]}&method=5`);let d=await r.json();showTimes(d.data.timings);}
+function showTimes(t){let names={Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};let h='';for(let k in names){h+=`<div class="prayer"><span>${names[k]}</span><b class="gold">${t[k].slice(0,5)}</b><span>🔔</span></div>`}document.getElementById('times').innerHTML=h;document.getElementById('nextPrayer').innerText='مواقيت اليوم - الأذان حسب بلدك ✅';}
+function useGPS(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(async p=>{let r=await fetch(`https://api.aladhan.com/v1/timings/${Math.floor(Date.now()/1000)}?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&method=5`);let d=await r.json();showTimes(d.data.timings);alert('تم ظبط المواقيت على مكانك ✅');});}}
+async function loadQuran(){let r=await fetch('https://api.alquran.cloud/v1/surah');let d=await r.json();surahs=d.data;renderQ(surahs);}
+function renderQ(list){document.getElementById('quranList').innerHTML=list.map(s=>`<div class="surah" onclick="openSurah(${s.number})">${s.number} - ${s.englishName} - ${s.name} (${s.numberOfAyahs} آية)</div>`).join('');}
+function filterQ(){let q=document.getElementById('searchQ').value;renderQ(surahs.filter(s=>s.name.includes(q)||s.englishName.toLowerCase().includes(q.toLowerCase())));}
+async function openSurah(n){let r=await fetch(`https://api.alquran.cloud/v1/surah/${n}`);let d=await r.json();document.getElementById('surahView').innerHTML=`<h3>${d.data.name}</h3><p>${d.data.ayahs.map(a=>a.text+' ﴿'+a.numberInSurah+'﴾ ').join('')}</p>`;}
+function getQibla(){if(navigator.geolocation){navigator.geolocation.getCurrentPosition(async p=>{let r=await fetch(`https://api.aladhan.com/v1/qibla/${p.coords.latitude}/${p.coords.longitude}`);let d=await r.json();document.getElementById('qiblaInfo').innerText='اتجاه القبلة: '+Math.round(d.data.direction)+' درجة';document.getElementById('qiblaArrow').style.transform=`rotate(${d.data.direction}deg)`;});}}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script>
+</body>
+</html>
